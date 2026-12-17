@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add the "Play in 5.1" button</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #222; }
+  h1 { font-size: 22px; }
+  #btn { display: inline-block; padding: 10px 18px; margin: 12px 0; border-radius: 8px; background: #c00; color: #fff; font-weight: bold; text-decoration: none; cursor: grab; }
+  ol li { margin-bottom: 6px; }
+  .note { color: #666; font-size: 14px; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Play YouTube in 5.1 surround</h1>
+<p><strong>Drag</strong> the red button below onto Chrome's bookmarks bar.</p>
+<p><a id="btn" href="#">▶ Play in 5.1</a></p>
+<ol>
+  <li>If the bookmarks bar is hidden, press <code>Ctrl + Shift + B</code>.</li>
+  <li>Open a video on YouTube and click "▶ Play in 5.1" on the bookmarks bar.</li>
+  <li>The first time, Chrome asks whether to open YtMpv51. Tick "Always allow" and click Open.</li>
+  <li>The video pauses in Chrome and continues full screen in mpv from the same position.</li>
+</ol>
+<p class="note">In mpv: <code>Space</code> pause · <code>F</code> full screen · <code>← →</code> seek 5s · <code>9 0</code> volume · right-click menu · <code>Q</code> quit<br>
+Videos without a 5.1 track play in stereo as usual.</p>
+<script>
+  const code = "javascript:(()=>{let id=new URLSearchParams(location.search).get('v');" +
+    "if(!id){const m=location.pathname.match(/^\\/(?:shorts|live)\\/([A-Za-z0-9_-]{11})/);id=m&&m[1];}" +
+    "if(!location.hostname.endsWith('youtube.com')||!id||!/^[A-Za-z0-9_-]{11}$/.test(id)){alert('Open a YouTube video page first, then press this button.');return;}" +
+    "const v=document.querySelector('#movie_player video')||document.querySelector('video');" +
+    "const t=v?Math.floor(v.currentTime):0;if(v)v.pause();" +
+    "location.href='ytmpv51:'+id+'/'+t;})()";
+  document.getElementById('btn').href = code;
+  document.getElementById('btn').addEventListener('click', e => { e.preventDefault(); alert("Don't click it here - drag it onto the bookmarks bar."); });
+</script>
+</body>
+</html>
